@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.claude/
+.agents/
+_bmad/
+_bmad-output/
+.eval-results/
+skills-lock.json
+.env*

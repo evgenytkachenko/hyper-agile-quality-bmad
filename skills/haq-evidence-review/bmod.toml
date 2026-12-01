@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-haq"
+source = "github:evgenytkachenko/hyper-agile-quality-bmad/skills"
+
+[skill.help]
+phase = "validate"
+when = "code or tests changed and someone will rely on the results"
+writes = "haq evidence-review artifact and report"

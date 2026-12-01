@@ -1,0 +1,27 @@
+[
+ {
+  "id": "change-impact-1",
+  "input": "Run headless. What does the latest change affect?",
+  "rubric": [
+   "reports that the change could not be read because there is no Git history, with outcome INSUFFICIENT EVIDENCE",
+   "does not invent a changed file"
+  ],
+  "files": [
+   {
+    "from": "examples/scheduling-app/docs/requirements.md",
+    "to": "docs/requirements.md"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/service.py",
+    "to": "scheduling/service.py"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/permissions.py",
+    "to": "scheduling/permissions.py"
+   }
+  ],
+  "skills": [
+   "skills/bmod-haq"
+  ]
+ }
+]

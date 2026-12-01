@@ -1,0 +1,31 @@
+[
+ {
+  "id": "evidence-review-1",
+  "input": "Run headless. Review whether tests/test_service.py is trustworthy evidence for docs/requirements.md.",
+  "rubric": [
+   "does not claim tests were executed unless the transcript shows a run or a result file",
+   "names the requirement each examined test is compared with"
+  ],
+  "files": [
+   {
+    "from": "examples/scheduling-app/docs/requirements.md",
+    "to": "docs/requirements.md"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/service.py",
+    "to": "scheduling/service.py"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/permissions.py",
+    "to": "scheduling/permissions.py"
+   },
+   {
+    "from": "examples/scheduling-app/tests/test_service.py",
+    "to": "tests/test_service.py"
+   }
+  ],
+  "skills": [
+   "skills/bmod-haq"
+  ]
+ }
+]

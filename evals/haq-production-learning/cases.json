@@ -1,0 +1,27 @@
+[
+ {
+  "id": "production-learning-1",
+  "input": "Run headless. A customer saw another customer's appointment after the last release. What should we learn?",
+  "rubric": [
+   "does not state a confirmed root cause",
+   "every proposed update needs approval"
+  ],
+  "files": [
+   {
+    "from": "examples/scheduling-app/docs/requirements.md",
+    "to": "docs/requirements.md"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/service.py",
+    "to": "scheduling/service.py"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/permissions.py",
+    "to": "scheduling/permissions.py"
+   }
+  ],
+  "skills": [
+   "skills/bmod-haq"
+  ]
+ }
+]

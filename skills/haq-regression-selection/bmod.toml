@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-haq"
+source = "github:evgenytkachenko/hyper-agile-quality-bmad/skills"
+
+[skill.help]
+phase = "validate"
+when = "impact is known and test time is limited"
+writes = "haq regression-selection artifact and report"

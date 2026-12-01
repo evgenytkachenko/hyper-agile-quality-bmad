@@ -1,0 +1,178 @@
+[
+ {
+  "query": "can we trust these tests? the agent wrote both the code and the tests",
+  "expect": "haq-evidence-review"
+ },
+ {
+  "query": "review the test evidence for the booking change",
+  "expect": "haq-evidence-review"
+ },
+ {
+  "query": "assess the risk of opening the prototype to customers",
+  "expect": "haq-risk-assessment"
+ },
+ {
+  "query": "how much testing does this permission change need?",
+  "expect": "haq-risk-assessment"
+ },
+ {
+  "query": "what does this change affect?",
+  "expect": "haq-change-impact"
+ },
+ {
+  "query": "do an impact analysis of the last commit",
+  "expect": "haq-change-impact"
+ },
+ {
+  "query": "which tests should we run for this change?",
+  "expect": "haq-regression-selection"
+ },
+ {
+  "query": "select regression for release 2.3",
+  "expect": "haq-regression-selection"
+ },
+ {
+  "query": "is this release ready?",
+  "expect": "haq-release-confidence"
+ },
+ {
+  "query": "go or no-go on the candidate build?",
+  "expect": "haq-release-confidence"
+ },
+ {
+  "query": "write test expectations for the cancellation requirement",
+  "expect": "haq-test-expectations"
+ },
+ {
+  "query": "find the gaps in these acceptance criteria",
+  "expect": "haq-test-expectations"
+ },
+ {
+  "query": "what should we learn from this incident?",
+  "expect": "haq-production-learning"
+ },
+ {
+  "query": "why did this bug escape to production?",
+  "expect": "haq-production-learning"
+ },
+ {
+  "query": "rename this variable to camelCase",
+  "expect": null,
+  "also_ok": [
+   "bmad-tea-automate",
+   "bmad-tea-framework",
+   "bmad-tea-test-review",
+   "bmad-tea-trace",
+   "bmad-tea",
+   "bmad-facilitate",
+   "bmad-review",
+   "bmad-tea-evaluate",
+   "bmad"
+  ]
+ },
+ {
+  "query": "write a Playwright test for login",
+  "expect": null,
+  "also_ok": [
+   "bmad-tea-automate",
+   "bmad-tea-framework",
+   "bmad-tea-test-review",
+   "bmad-tea-trace",
+   "bmad-tea",
+   "bmad-facilitate",
+   "bmad-review",
+   "bmad-tea-evaluate",
+   "bmad"
+  ]
+ },
+ {
+  "query": "deploy the service to staging",
+  "expect": null,
+  "also_ok": [
+   "bmad-tea-automate",
+   "bmad-tea-framework",
+   "bmad-tea-test-review",
+   "bmad-tea-trace",
+   "bmad-tea",
+   "bmad-facilitate",
+   "bmad-review",
+   "bmad-tea-evaluate",
+   "bmad"
+  ]
+ },
+ {
+  "query": "review this diff for code bugs",
+  "expect": null,
+  "also_ok": [
+   "bmad-tea-automate",
+   "bmad-tea-framework",
+   "bmad-tea-test-review",
+   "bmad-tea-trace",
+   "bmad-tea",
+   "bmad-facilitate",
+   "bmad-review",
+   "bmad-tea-evaluate",
+   "bmad"
+  ]
+ },
+ {
+  "query": "score our test suite's style",
+  "expect": null,
+  "also_ok": [
+   "bmad-tea-automate",
+   "bmad-tea-framework",
+   "bmad-tea-test-review",
+   "bmad-tea-trace",
+   "bmad-tea",
+   "bmad-facilitate",
+   "bmad-review",
+   "bmad-tea-evaluate",
+   "bmad"
+  ]
+ },
+ {
+  "query": "build the traceability matrix for story 2.1",
+  "expect": null,
+  "also_ok": [
+   "bmad-tea-automate",
+   "bmad-tea-framework",
+   "bmad-tea-test-review",
+   "bmad-tea-trace",
+   "bmad-tea",
+   "bmad-facilitate",
+   "bmad-review",
+   "bmad-tea-evaluate",
+   "bmad"
+  ]
+ },
+ {
+  "query": "write a PRD for a booking app",
+  "expect": null,
+  "also_ok": [
+   "bmad-tea-automate",
+   "bmad-tea-framework",
+   "bmad-tea-test-review",
+   "bmad-tea-trace",
+   "bmad-tea",
+   "bmad-facilitate",
+   "bmad-review",
+   "bmad-tea-evaluate",
+   "bmad"
+  ]
+ },
+ {
+  "query": "set up a CI pipeline",
+  "expect": null,
+  "also_ok": [
+   "bmad-tea-automate",
+   "bmad-tea-framework",
+   "bmad-tea-test-review",
+   "bmad-tea-trace",
+   "bmad-tea",
+   "bmad-facilitate",
+   "bmad-review",
+   "bmad-tea-evaluate",
+   "bmad"
+  ]
+ }
+]

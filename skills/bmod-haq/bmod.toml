@@ -1,0 +1,31 @@
+# Everything true of the whole haq module.
+
+[bmod]
+code = "haq"
+version = "0.1.0-beta"
+update_source = "github:evgenytkachenko/hyper-agile-quality-bmad/skills"
+skills = [
+  "haq-evidence-review",
+  "haq-risk-assessment",
+  "haq-change-impact",
+  "haq-regression-selection",
+  "haq-release-confidence",
+  "haq-test-expectations",
+  "haq-production-learning",
+]
+required_skills = [{ skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [
+  { skill = "bmad-tea", source = "github:bmad-code-org/bmad-method-test-architecture-enterprise/skills" },
+]
+scripts = ["scripts/haq.py", "scripts/haq_contract.py", "scripts/haq_gate.py", "scripts/haq_git.py", "scripts/haq-artifact.schema.json"]
+pre_install_message = ""
+post_install_message = '''
+Hyper-Agile Quality is an independent community extension, not an official BMad product.
+
+Release assessment needs a gate policy committed to your repository. Without one, the outcome is INSUFFICIENT EVIDENCE. See the module's help on artifacts and the gate.
+'''
+
+# Seeded silently by `bmad setup`. Members read each value as modules.haq.<key>.
+[bmod.config_defaults]
+artifacts = "{project-root}/_bmad-output/haq"
+gate_policy = "haq-policy.json"

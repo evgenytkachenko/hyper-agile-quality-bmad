@@ -1,0 +1,8 @@
+{
+  "mandatory_checks": [
+    {"id": "unit", "format": "junit", "path": "reports/unit.xml"},
+    {"id": "tea-trace", "format": "tea-trace-summary", "path": "_bmad-output/test-artifacts/trace/e2e-trace-summary-release-1.json"}
+  ],
+  "critical_workflows": [{"id": "checkout", "tests": ["tests.checkout::completes"]}],
+  "risk_assessment_required_from": "early-access"
+}

@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: pipx install uv
+      - run: uv run --no-project --python ${{ matrix.python }} --with jsonschema==4.26.0 python -m unittest discover -s tests -v
+      - run: uv run --python ${{ matrix.python }} examples/demo.py
+  bmad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: bmad-code-org/BMAD-METHOD
+          ref: 6f79ae327c59d65be3ee502c0fd0fd625caa7978
+          path: .upstream/BMAD-METHOD
+          persist-credentials: false
+      - run: pipx install uv
+      - run: mv .upstream "$RUNNER_TEMP/upstream"
+      - run: uv run "$RUNNER_TEMP/upstream/BMAD-METHOD/skills/core-tools/bmad/scripts/validate_manifests.py" --project-root .
+      - run: BMAD_SOURCE="$RUNNER_TEMP/upstream/BMAD-METHOD" ./tests/install_check.sh

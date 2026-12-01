@@ -1,0 +1,14 @@
+{
+  "mandatory_checks": [
+    {"id": "unit", "format": "junit", "path": "reports/unit.xml"},
+    {"id": "security-scan", "format": "status-json", "path": "reports/security.json", "stages": ["early-access", "general-availability"]}
+  ],
+  "advisory_checks": [
+    {"id": "performance", "format": "status-json", "path": "reports/performance.json", "stages": ["general-availability"]}
+  ],
+  "critical_workflows": [
+    {"id": "book-without-conflict", "tests": ["tests.test_service.Booking::test_overlap_is_rejected", "tests.test_service.Booking::test_booking_survives_restart"]},
+    {"id": "client-data-isolation", "tests": ["tests.test_service.Permissions::test_other_client_cannot_view"]}
+  ],
+  "risk_assessment_required_from": "early-access"
+}

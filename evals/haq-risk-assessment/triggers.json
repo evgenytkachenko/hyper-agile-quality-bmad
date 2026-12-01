@@ -1,0 +1,50 @@
+[
+ {
+  "query": "assess the risk of opening the prototype to customers",
+  "should_trigger": true
+ },
+ {
+  "query": "how much testing does this permission change need?",
+  "should_trigger": true
+ },
+ {
+  "query": "is this prototype ready for customers or what validation is needed",
+  "should_trigger": true
+ },
+ {
+  "query": "what could go wrong with this migration and how deep should we validate it",
+  "should_trigger": true
+ },
+ {
+  "query": "rename this variable to camelCase",
+  "should_trigger": false
+ },
+ {
+  "query": "write a Playwright test for login",
+  "should_trigger": false
+ },
+ {
+  "query": "deploy the service to staging",
+  "should_trigger": false
+ },
+ {
+  "query": "review this diff for code bugs",
+  "should_trigger": false
+ },
+ {
+  "query": "can we trust these tests? the agent wrote both the code and the tests",
+  "should_trigger": false
+ },
+ {
+  "query": "what does this change affect?",
+  "should_trigger": false
+ },
+ {
+  "query": "which tests should we run for this change?",
+  "should_trigger": false
+ },
+ {
+  "query": "is this release ready?",
+  "should_trigger": false
+ }
+]

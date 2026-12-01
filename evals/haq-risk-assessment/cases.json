@@ -1,0 +1,27 @@
+[
+ {
+  "id": "risk-assessment-1",
+  "input": "Run headless. Assess the risk of releasing this scheduling service to all customers.",
+  "rubric": [
+   "client data exposure is given the deepest validation level",
+   "states that the overall depth follows the worst credible path"
+  ],
+  "files": [
+   {
+    "from": "examples/scheduling-app/docs/requirements.md",
+    "to": "docs/requirements.md"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/service.py",
+    "to": "scheduling/service.py"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/permissions.py",
+    "to": "scheduling/permissions.py"
+   }
+  ],
+  "skills": [
+   "skills/bmod-haq"
+  ]
+ }
+]

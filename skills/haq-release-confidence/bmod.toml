@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-haq"
+source = "github:evgenytkachenko/hyper-agile-quality-bmad/skills"
+
+[skill.help]
+phase = "validate"
+when = "a candidate commit exists and a release decision is due"
+writes = "haq release-confidence artifact and report"

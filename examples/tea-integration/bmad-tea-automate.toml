@@ -1,0 +1,6 @@
+# Copy to {project-root}/_bmad/custom/bmad-tea-automate.toml.
+[workflow]
+persistent_facts = [
+  "file:{project-root}/_bmad-output/haq/accepted/*.md",
+  "Derive expected values from accepted HAQ expectations, not from the implementation.",
+]

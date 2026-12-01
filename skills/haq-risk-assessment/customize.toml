@@ -1,0 +1,17 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Customization surface for haq-risk-assessment.
+# Team overrides:     {project-root}/_bmad/custom/haq-risk-assessment.toml
+# Personal overrides: {project-root}/_bmad/custom/haq-risk-assessment.user.toml
+
+[workflow]
+
+# Instructions run before and after the persistent facts are loaded.
+activation_steps_prepend = []
+activation_steps_append = []
+
+# Standing context: literal sentences, or `file:` paths and globs under {project-root}.
+persistent_facts = []
+
+# Run after the report has been delivered; empty for none.
+on_complete = ""

@@ -1,0 +1,6 @@
+# Copy to {project-root}/_bmad/custom/bmad-tea-test-design.toml. Uses TEA's documented persistent_facts only.
+[workflow]
+persistent_facts = [
+  "file:{project-root}/_bmad-output/haq/accepted/*.md",
+  "Treat only HAQ expectations marked confirmed as requirements. Assumed ones and ambiguities are questions for the product owner.",
+]

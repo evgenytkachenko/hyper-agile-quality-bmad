@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-haq"
+source = "github:evgenytkachenko/hyper-agile-quality-bmad/skills"
+
+[skill.help]
+phase = "validate"
+when = "a diff, branch or release range exists and its reach is unclear"
+writes = "haq change-impact artifact and report"

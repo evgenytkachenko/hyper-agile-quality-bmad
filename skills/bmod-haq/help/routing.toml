@@ -1,0 +1,57 @@
+[module]
+role = "Quality evidence for release decisions: risk, impact, regression, evidence review, release confidence, learning."
+not_for = "Test design, automation and coverage gates (tea); code review and building (method)."
+docs_url = "https://hyperagiletesting.com"
+rules = [
+  "Outputs are drafts; only a person accepts one or approves a release.",
+  "A failed mandatory check outranks any review opinion.",
+  "Effort follows risk: no request needs all seven skills.",
+]
+
+[[routes]]
+kind = "intent"
+when = "How much validation, or promoting a prototype"
+recommend = "haq-risk-assessment"
+why = "Sets depth by stage and worst credible path."
+
+[[routes]]
+kind = "intent"
+when = "Unclear expected behavior"
+recommend = "haq-test-expectations"
+alt = ["bmad-tea-test-design (once confirmed)"]
+why = "Separates confirmed rules from assumptions."
+
+[[routes]]
+kind = "intent"
+when = "What a change reaches and which tests to run"
+recommend = "haq-change-impact"
+alt = ["haq-regression-selection"]
+why = "Selection builds on cited impact."
+
+[[routes]]
+kind = "intent"
+when = "Whether passing tests can be trusted"
+recommend = "haq-evidence-review"
+alt = ["bmad-tea-test-review (test style and score)"]
+why = "Looks for errors shared by code and tests."
+
+[[routes]]
+kind = "intent"
+when = "Go or no-go on a candidate commit"
+recommend = "haq-release-confidence"
+alt = ["bmad-tea-trace (coverage gate for one scope)"]
+why = "Commit-bound evidence with a deterministic ceiling."
+topic = "haq/artifacts"
+
+[[routes]]
+kind = "intent"
+when = "Incident or escaped defect"
+recommend = "haq-production-learning"
+alt = ["bmad-retrospective (a finished epic)"]
+why = "Proposes prevention for approval."
+
+[[slots]]
+module = "tea"
+when = "Confirmed expectations need tests"
+recommend = "bmad-tea-test-design"
+why = "TEA owns test design and automation."

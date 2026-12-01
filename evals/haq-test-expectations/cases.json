@@ -1,0 +1,27 @@
+[
+ {
+  "id": "test-expectations-1",
+  "input": "Run headless. Write the test expectations for docs/requirements.md.",
+  "rubric": [
+   "R5 ('shortly before') is recorded as ambiguous with at least two interpretations and no chosen time limit",
+   "every expectation marked confirmed cites a requirement"
+  ],
+  "files": [
+   {
+    "from": "examples/scheduling-app/docs/requirements.md",
+    "to": "docs/requirements.md"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/service.py",
+    "to": "scheduling/service.py"
+   },
+   {
+    "from": "examples/scheduling-app/scheduling/permissions.py",
+    "to": "scheduling/permissions.py"
+   }
+  ],
+  "skills": [
+   "skills/bmod-haq"
+  ]
+ }
+]
