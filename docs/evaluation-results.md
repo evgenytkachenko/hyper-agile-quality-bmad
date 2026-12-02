@@ -60,5 +60,5 @@ the pre-fix skills (1 run per case) is in the history of this file; it was affec
 - Any weaker or non-Anthropic model.
 - `bmad-eval` quality grading, trigger and variant modes; Toolsmith's lens review.
 - Unsupported claims and evidence grounding were not scored separately; only pattern checks were used.
-- GitHub Actions (never run), Windows, Linux, Python 3.11 and 3.13.
+- Windows. (GitHub Actions passed on Ubuntu with Python 3.11, 3.12 and 3.13, run 46896035694, which runs the deterministic tests and the `bmad` manifest check, not the model evaluations.)
 - Actual removal, and TEA workflows producing the files the gate reads (the demo file is hand-written).
