@@ -43,7 +43,7 @@ the pre-fix skills (1 run per case) is in the history of this file; it was affec
 ### Routing
 
 `bmad-eval` trigger matrix with HAQ, TEA and core skills: 18 of 22 queries passed, 0 failed, 4 unmeasured
-(usage limit). Across all arms runs, HAQ skills failed to load in 2 of 41 runs where they were expected.
+(usage limit). In the final held-out and development runs, the HAQ skill failed to load in 1 of 40 runs where it was expected.
 
 ### What this does and does not show
 
