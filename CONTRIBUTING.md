@@ -14,3 +14,20 @@ uv run evals/run_arms.py --set dev --model <model> --upstream <folder> --out <fo
 ```
 
 `--upstream` holds checkouts of BMAD-METHOD and of TEA (as `tea`). Report evaluation numbers only from runs you made.
+
+
+### Keep model runs comparable
+
+Use a fresh gitignored `.eval-results/` directory for every provider, model, skill/case snapshot, and set. The runner records a provenance manifest for new runs; `--resume` only skips completed case/arm/run tuples with matching provenance. A grade failure is a completed run, not a reason to rerun until it passes. Record errors and provider limits separately from graded evaluations.
+
+The harder cases are `--set dev-hard` and `--set heldout-hard`. They were split before the release-confidence wording edit. Holdout cases are public, not blind; keep them out of tuning and author new cases for independent evidence when needed.
+
+The Codex adapter is separate from Claude. Run its no-model sandbox check first:
+
+```bash
+python3 evals/run_arms.py --cli codex --check-containment
+```
+
+On macOS this prefers the desktop-bundled Codex binary when present. Use `--cli-bin /path/to/codex` to explicitly test another binary; it must independently prove containment.
+
+For live runs, use a disposable synthetic workspace and supply `OPENAI_API_KEY` through the shell's secure environment. Do not put it in a prompt, source file or evaluation artifact. The adapter does not copy the desktop login. A failing preflight is a blocker, not permission to relax containment. Codex-reported tools and tokens are separate evidence; unavailable dollar cost and skill-loading telemetry remain unreported.

@@ -19,7 +19,7 @@ import haq_contract  # noqa: E402
 import haq_gate  # noqa: E402
 import haq_git  # noqa: E402
 
-VERSION = "0.1.0-beta"
+VERSION = "0.1.1-beta"
 
 
 def sample(schema: dict):

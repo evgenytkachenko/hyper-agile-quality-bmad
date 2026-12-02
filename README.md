@@ -8,7 +8,7 @@ This is an independent community extension. It is not an official BMad product a
 endorsed by or in partnership with BMad Code or the BMad Test Architect (TEA) project. It complements TEA and
 changes no BMad or TEA file. It does not reproduce text from the book.
 
-Status: `0.1.0-beta`. Read [the evaluation results](docs/evaluation-results.md) before relying on it.
+Status: `0.1.1-beta`. Read [the evaluation results](docs/evaluation-results.md) before relying on it.
 
 | Skill | Question it answers |
 |---|---|

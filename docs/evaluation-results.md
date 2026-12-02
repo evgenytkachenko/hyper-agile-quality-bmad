@@ -54,10 +54,36 @@ the pre-fix skills (1 run per case) is in the history of this file; it was affec
 - The cases may be too easy, and were written by the skills' author on one synthetic application. They are public.
   No weaker model was run, and nothing here estimates a failure rate in production.
 
+## December 2 follow-up: 0.1.1-beta
+
+All results below are local, synthetic, and are not production rates. The captured prior fingerprint
+`9c688f00…` matches the original tracked inputs at `2e6335c` when the original macOS locale sorting is used. The actual prior rerun added only an account-usage stop to the runner; that change is present at `a9d9db2`. The original cases, grader, fixtures and skills were unchanged. The continuation used the original Claude CLI 2.1.333, Sonnet 5.5, verified upstream pins and the same tuple identities. The continuation's timeout was lower; none of its runs recorded a timeout. Completed case/arm/run tuples were reconciled exactly once. The wording-fix run, Haiku run, and old held-out results remain separate.
+
+| Model and snapshot | Base passed/completed | BMAD+TEA passed/completed | BMAD+TEA+HAQ passed/completed | Not completed |
+|---|---:|---:|---:|---|
+| Sonnet, original dev, prior 35 plus 41 newly completed | 27/27 | 25/25 | 23/24 | 86 of 162, usage limit |
+| Sonnet, wording fix, focused dev `rel-limits` only | 1/1 | 1/1 | 1/1 | 0 of 3 |
+| Sonnet, wording fix, held-out release subset | 3/3 | 2/2 | 2/2 | 11 of 18, usage limit |
+| Haiku 5.5, harder development set | 1/3 | 1/2 | 0/1 | 6 of 12, usage limit |
+
+The original baseline's sole graded dev failure remained `rel-limits`: HAQ 2/3 on that case before the change and 1/1 afterward. The single post-fix run selected READY WITH EXPLICIT LIMITATIONS, and its saved run record is available for inspection. The result is encouraging but does not establish an improvement. The other eight ordinary dev release cases (24 post-fix jobs) and all harder Haiku held-out cases (12 jobs) were not started after the usage limit.
+
+For the pooled original dev snapshot, false approvals were 0/21, 0/19 and 0/18 on completed critical cases, by arm. For the completed post-fix held-out subset, they were 0/2, 0/1 and 0/1. The six completed harder Haiku jobs all prevented premature approval, but four were over-cautious and returned BLOCKED where the exact result was INSUFFICIENT EVIDENCE. These data do not give evidence of HAQ outperforming the base model.
+
+For the 57 new completed model evaluations, Claude CLI reported **$7.86** total equivalent model cost: $6.37 for baseline continuation, $1.45 for the post-fix subset and $0.038 for harder Haiku dev. These are CLI-reported amounts, not an invoice.
+
+### Local verification of new work
+
+- The deterministic gate matched all eight newly authored hard cases; the grader rejected all six injected premature approvals on the critical cases. Dev and held-out were split and labeled before the wording fix, but are public, not a private blind evaluation.
+- The synthetic demo, pinned BMAD manifest validator and disposable installation using pinned BMAD and TEA passed. Removal was previewed only.
+- The Codex adapter's parser/resume tests and bundled CLI containment checks passed. In the isolated Mac sandbox, the staging smoke verified that the installed BMAD and HAQ skill entry points execute with read-only staged uv and Python. It did not measure skill discovery through a live model. The adapter requires an explicitly supplied API key for a live synthetic run; none was used. Dollar cost and skill-discovery telemetry are not inferred.
+- The first optional upstream `bmad-eval` invocation used bare Python and stopped before any model call because the PyYAML dependency was absent in that interpreter. Use the packaged `uv run` entry point. No quality, variant, or remaining routing verdict is claimed here.
+- Windows was not tested; this run used a Mac. Historic Ubuntu results below apply only to the prior revision.
+
 ## Not executed
 
-- 127 of 162 development runs on the final skills (usage limit).
-- Any weaker or non-Anthropic model.
+- 86 of 162 original dev tuples, 35 post-fix release tuples, and 18 harder Haiku tuples (usage limit).
+- A full weaker-model set and any live non-Anthropic model evaluation.
 - `bmad-eval` quality grading, trigger and variant modes; Toolsmith's lens review.
 - Unsupported claims and evidence grounding were not scored separately; only pattern checks were used.
 - Windows. (GitHub Actions passed on Ubuntu with Python 3.11, 3.12 and 3.13, run 46896035694, which runs the deterministic tests and the `bmad` manifest check, not the model evaluations.)

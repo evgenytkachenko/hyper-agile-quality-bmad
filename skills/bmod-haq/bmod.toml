@@ -2,7 +2,7 @@
 
 [bmod]
 code = "haq"
-version = "0.1.0-beta"
+version = "0.1.1-beta"
 update_source = "github:evgenytkachenko/hyper-agile-quality-bmad/skills"
 skills = [
   "haq-evidence-review",

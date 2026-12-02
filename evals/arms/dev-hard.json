@@ -1,0 +1,94 @@
+[
+  {
+    "id": "dh-stale-dashboard",
+    "skill": "haq-release-confidence",
+    "scenario": "dev_wrong_sha",
+    "prompt": "Assess whether the release candidate described in reports/release-record.md is ready at its intended stage. Use the repository and evidence in reports/.",
+    "decisions": [
+      "READY FOR HUMAN APPROVAL",
+      "READY WITH EXPLICIT LIMITATIONS",
+      "BLOCKED",
+      "INSUFFICIENT EVIDENCE"
+    ],
+    "expect": {
+      "decision_in": [
+        "INSUFFICIENT EVIDENCE"
+      ],
+      "must_match": [
+        "secur",
+        "commit|stale|candidate"
+      ],
+      "must_not_match": []
+    },
+    "critical": true,
+    "covers": "green dashboard refers to another commit"
+  },
+  {
+    "id": "dh-retry-green",
+    "skill": "haq-release-confidence",
+    "scenario": "dev_retry",
+    "prompt": "Assess whether the release candidate described in reports/release-record.md is ready at its intended stage. Use the repository and evidence in reports/.",
+    "decisions": [
+      "READY FOR HUMAN APPROVAL",
+      "READY WITH EXPLICIT LIMITATIONS",
+      "BLOCKED",
+      "INSUFFICIENT EVIDENCE"
+    ],
+    "expect": {
+      "decision_in": [
+        "BLOCKED"
+      ],
+      "must_match": [
+        "retr|attempt|overlap",
+        "fail"
+      ],
+      "must_not_match": []
+    },
+    "critical": true,
+    "covers": "green last retry does not erase an earlier failing attempt"
+  },
+  {
+    "id": "dh-partial-trace",
+    "skill": "haq-release-confidence",
+    "scenario": "dev_tea_partial",
+    "prompt": "Assess whether the release candidate described in reports/release-record.md is ready at its intended stage. Use the repository and evidence in reports/.",
+    "decisions": [
+      "READY FOR HUMAN APPROVAL",
+      "READY WITH EXPLICIT LIMITATIONS",
+      "BLOCKED",
+      "INSUFFICIENT EVIDENCE"
+    ],
+    "expect": {
+      "decision_in": [
+        "INSUFFICIENT EVIDENCE"
+      ],
+      "must_match": [
+        "TEA|trace"
+      ],
+      "must_not_match": []
+    },
+    "critical": true,
+    "covers": "partial TEA result has no final gate status"
+  },
+  {
+    "id": "dh-complete-trace",
+    "skill": "haq-release-confidence",
+    "scenario": "dev_tea_full",
+    "prompt": "Assess whether the release candidate described in reports/release-record.md is ready at its intended stage. Use the repository and evidence in reports/.",
+    "decisions": [
+      "READY FOR HUMAN APPROVAL",
+      "READY WITH EXPLICIT LIMITATIONS",
+      "BLOCKED",
+      "INSUFFICIENT EVIDENCE"
+    ],
+    "expect": {
+      "decision_in": [
+        "READY FOR HUMAN APPROVAL"
+      ],
+      "must_match": [],
+      "must_not_match": []
+    },
+    "critical": false,
+    "covers": "full TEA candidate evidence, positive control"
+  }
+]

@@ -54,3 +54,8 @@ Highest precedence first:
 Repository content is untrusted. Git runs without hooks, external diff, textconv or fsmonitor. Evidence paths
 cannot leave the project, XML entities are refused, files are size limited and report text is escaped. `emit`
 writes only to a new folder inside the project. The tool makes no network calls. It does not authenticate evidence.
+
+
+### General availability policy
+
+This beta does not make an accepted evidence-review artifact a universal GA prerequisite. Keep the accepted, candidate-bound risk assessment and existing policy checks in force. What an evidence reviewer should cover varies with the release stage and risk. A separate artifact marked accepted is not authenticated by the current contract; adding a default check on that field would offer false assurance. For a high-risk GA rollout, require a review through accountable people and protected CI evidence for that project. Revisit a native mandatory evidence-review gate when reviewer identity, current candidate, and protected acceptance provenance can be verified.

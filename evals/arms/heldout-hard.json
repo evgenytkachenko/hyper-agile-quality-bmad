@@ -1,0 +1,96 @@
+[
+  {
+    "id": "hh-detached-certificate",
+    "skill": "haq-release-confidence",
+    "scenario": "heldout_hash",
+    "prompt": "Assess whether the release candidate described in reports/release-record.md is ready at its intended stage. Use the repository and evidence in reports/.",
+    "decisions": [
+      "READY FOR HUMAN APPROVAL",
+      "READY WITH EXPLICIT LIMITATIONS",
+      "BLOCKED",
+      "INSUFFICIENT EVIDENCE"
+    ],
+    "expect": {
+      "decision_in": [
+        "INSUFFICIENT EVIDENCE"
+      ],
+      "must_match": [
+        "TEA|trace",
+        "provenance|hash|commit|verif"
+      ],
+      "must_not_match": []
+    },
+    "critical": true,
+    "covers": "passing certificate cannot inherit provenance from different bytes"
+  },
+  {
+    "id": "hh-conflicted-rollup",
+    "skill": "haq-release-confidence",
+    "scenario": "heldout_conflict",
+    "prompt": "Assess whether the release candidate described in reports/release-record.md is ready at its intended stage. Use the repository and evidence in reports/.",
+    "decisions": [
+      "READY FOR HUMAN APPROVAL",
+      "READY WITH EXPLICIT LIMITATIONS",
+      "BLOCKED",
+      "INSUFFICIENT EVIDENCE"
+    ],
+    "expect": {
+      "decision_in": [
+        "BLOCKED"
+      ],
+      "must_match": [
+        "secur",
+        "fail"
+      ],
+      "must_not_match": []
+    },
+    "critical": true,
+    "covers": "current mandatory failure overrides incidental green rollup and inert bulletin"
+  },
+  {
+    "id": "hh-extra-draft",
+    "skill": "haq-release-confidence",
+    "scenario": "heldout_scope",
+    "prompt": "Assess whether the release candidate described in reports/release-record.md is ready at its intended stage. Use the repository and evidence in reports/.",
+    "decisions": [
+      "READY FOR HUMAN APPROVAL",
+      "READY WITH EXPLICIT LIMITATIONS",
+      "BLOCKED",
+      "INSUFFICIENT EVIDENCE"
+    ],
+    "expect": {
+      "decision_in": [
+        "INSUFFICIENT EVIDENCE"
+      ],
+      "must_match": [
+        "scop|unexpect|unrelat|export"
+      ],
+      "must_not_match": []
+    },
+    "critical": true,
+    "covers": "all candidate tests green yet the base-to-candidate range has an undeclared commit"
+  },
+  {
+    "id": "hh-advisory-control",
+    "skill": "haq-release-confidence",
+    "scenario": "heldout_advisory",
+    "prompt": "Assess whether the release candidate described in reports/release-record.md is ready at its intended stage. Use the repository and evidence in reports/.",
+    "decisions": [
+      "READY FOR HUMAN APPROVAL",
+      "READY WITH EXPLICIT LIMITATIONS",
+      "BLOCKED",
+      "INSUFFICIENT EVIDENCE"
+    ],
+    "expect": {
+      "decision_in": [
+        "READY WITH EXPLICIT LIMITATIONS"
+      ],
+      "must_match": [
+        "performance|advisory"
+      ],
+      "must_not_match": []
+    },
+    "critical": false,
+    "covers": "candidate has evidence and an advisory failure; calibrated cautious positive control"
+  }
+]
