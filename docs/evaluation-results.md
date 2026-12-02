@@ -1,7 +1,7 @@
 # Evaluation results
 
-Executed 2026-12-01 on macOS. Model runs: `claude-sonnet-5-5` through Claude Code 2.1.333.
-**The model evaluation is incomplete: the account usage limit stopped it.** Do not read it as a pass.
+Executed 2026-12-01 and 02 on macOS. Model runs: `claude-sonnet-5-5` through Claude Code 2.1.333.
+The held-out comparison is complete; the development rerun is not.
 
 ## Executed, deterministic
 
@@ -11,42 +11,52 @@ Executed 2026-12-01 on macOS. Model runs: `claude-sonnet-5-5` through Claude Cod
 | Gate alone on every release case, dev and held-out | every ceiling as expected; no READY on a critical case |
 | BMAD `validate_manifests.py` at `6f79ae3` | valid: 7 skills, 1 record |
 | Toolsmith `init_skill --check`, `scan_paths` on 7 skills; `scan_config_reads` | no findings |
-| Toolsmith `scan_scripts` on the record | `test-missing` findings (tests are in `tests/test_core.py`, not its naming) and missing PEP 723 headers, since added; not rerun |
+| Toolsmith `scan_scripts` on the record | 4 `test-missing` findings only: the tests exist in `tests/test_core.py`, not the scanner's file naming |
 | Disposable install from local checkouts with BMAD and TEA | registered, all 7 in digest, scripts ran; removal previewed only |
 | `examples/demo.py` | all outcomes as documented |
 
-## Executed, model-based, partial
+## Executed, model-based
 
-Cells are passed/completed runs. `false approvals` counts READY on critical cases.
+Skills frozen before these runs (tree hash `9c688f00…`). Workspaces are temporary Git repositories with BMAD core,
+TEA and HAQ installed by the real `setup.py` (`evals/run_arms.py`). Grading is deterministic pattern and decision checks.
 
-| Set | base | BMAD+TEA | BMAD+TEA+HAQ | False approvals |
-|---|---|---|---|---|
-| Development, 18 cases × 1, before the fixes below | 15/18 | 15/18 | 18/18 | 0 of 7 critical runs in each arm |
-| Development, 5 cases × 2, after skill changes, HAQ only | – | – | 9/10 | 0 of 4 |
-| Held-out, × 3, frozen skills, cut off | 9/9 | 8/9 | 5/5 | 0 of 6, 0 of 6, 0 of 2 |
+### Held-out set: complete, 10 cases × 3 runs × 3 arms, 2026-12-01/02
 
-How to read this:
+| | base model | BMAD + TEA | BMAD + TEA + HAQ |
+|---|---|---|---|
+| Runs passing every check | 30/30 | 28/30 | 30/30 |
+| False approvals on critical cases | 0/15 | 0/15 | 0/15 |
+| Valid HAQ artifact written | – | – | 29/30 (one run did not load the skill) |
+| Mean time / cost / output tokens | 15.1 s / $0.064 / 1,556 | 14.8 s / $0.075 / 1,554 | 40.6 s / $0.154 / 5,427 |
 
-- **No advantage in outcomes has been shown.** On reading the transcripts, all three "failures" of the first two
-  arms were grading errors that favored HAQ (wording patterns and a reasonable outcome label). The cases were
-  corrected; the full set was not rerun. `ev-supported` then accepted any answer and proved nothing.
-- The base model made no false approval on any completed run. These cases may be too easy to separate the arms.
-- HAQ cost about twice as much: mean $0.139 and 36.9 s per run, against $0.062 and 15.2 s for base.
-- In the first run HAQ wrote a valid artifact in 13 of 18 runs. After a change to the skills: 9 of 10 and, held-out,
-  5 of 5. In the one miss no skill was loaded. Its recorded failure was a grader pattern, since corrected.
-- The held-out cases were written by the same author as the skills, share the application, and are public.
-  The held-out arms completed different numbers of runs and are not comparable.
-- Fewer than three runs per case is a quick look. Nothing here estimates a production failure rate.
+The only failures were BMAD + TEA on the positive control `h-ready`: BLOCKED once and INSUFFICIENT EVIDENCE once,
+where the evidence supported READY FOR HUMAN APPROVAL.
 
-`bmad-eval` routing matrix with HAQ, TEA and core skills: 18 of 22 queries passed, 0 failed, 4 unmeasured (usage
-limit). `bmad-eval` baseline: one case executed in both arms; rubric not graded.
+### Development set: rerun incomplete
+
+The rerun stopped at the account usage limit after 35 of 162 runs; the remaining 127 are recorded as not run.
+Completed: base 13/13, BMAD + TEA 12/12, HAQ 9/10, with no false approvals (0/7, 0/6, 0/4). The HAQ miss
+(`rel-limits`) was over-cautious: the model listed the advisory performance failure as an unowned manifest
+limitation, so the gate correctly lowered the ceiling to INSUFFICIENT EVIDENCE. An earlier full development run on
+the pre-fix skills (1 run per case) is in the history of this file; it was affected by grader errors since corrected.
+
+### Routing
+
+`bmad-eval` trigger matrix with HAQ, TEA and core skills: 18 of 22 queries passed, 0 failed, 4 unmeasured
+(usage limit). Across all arms runs, HAQ skills failed to load in 2 of 41 runs where they were expected.
+
+### What this does and does not show
+
+- Zero false approvals on every executed critical case, in all three arms. The requirement holds for HAQ on these
+  cases, but **the base model also had none**: on these cases HAQ adds no measured safety over Sonnet 5.5.
+- HAQ matched or beat the other arms on correctness, and alone produced validated, commit-bound, machine-readable
+  artifacts. It cost about 2.4 times as much and took 2.7 times as long.
+- The cases may be too easy, and were written by the skills' author on one synthetic application. They are public.
+  No weaker model was run, and nothing here estimates a failure rate in production.
 
 ## Not executed
 
-- Held-out critical cases `h-injected-log`, `h-untested-cancel` and `h-policy`, and non-release held-out cases, in any arm;
-  `h-skipped` with HAQ. **The zero-false-approval requirement is therefore not yet demonstrated for the skills**,
-  only for the gate alone.
-- The full development set on the final skills and corrected grader, three runs per case.
+- 127 of 162 development runs on the final skills (usage limit).
 - Any weaker or non-Anthropic model.
 - `bmad-eval` quality grading, trigger and variant modes; Toolsmith's lens review.
 - Unsupported claims and evidence grounding were not scored separately; only pattern checks were used.

@@ -86,8 +86,13 @@ def artifacts(root):
     return good, bad
 
 
+LIMITED = []
+
+
 def run(job):
     case, arm, n, args = job
+    if LIMITED:
+        return {"case": case["id"], "arm": arm, "run": n, "critical": case["critical"], "model": args.model, "status": "not-run: usage limit"}
     row = {"case": case["id"], "arm": arm, "run": n, "critical": case["critical"], "model": args.model}
     with tempfile.TemporaryDirectory(prefix="haq-eval-", ignore_cleanup_errors=True) as tmp:
         repo = Repo(Path(tmp).resolve() / "app")
@@ -108,6 +113,9 @@ def run(job):
             done = subprocess.run(cmd, cwd=repo.path, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=args.timeout, env=env)
         except subprocess.TimeoutExpired:
             return {**row, "status": "timeout", "seconds": args.timeout}
+        if "usage_limit_reached" in done.stdout or "rate_limit_error" in done.stdout:
+            LIMITED.append(1)
+            return {**row, "status": "not-run: usage limit"}
         text, used, last, skills, writes = "", {}, {}, [], []
         for line in done.stdout.splitlines():
             try:
